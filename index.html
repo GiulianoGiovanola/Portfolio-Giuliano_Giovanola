@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=31">
+  <link rel="stylesheet" href="css/styles.css?v=54">
 </head>
 
 <body>
@@ -58,40 +58,27 @@
     <span class="cross r" aria-hidden="true"></span>
     <div class="wrap">
       <div class="hero">
-        <p class="eyebrow">Portfolio</p>
-        <h1><span>Giuliano</span><span>Giovanola</span></h1>
-        <p class="role">UX/UI &amp; Product Designer</p>
-        <p class="lead" data-i18n="hero.lead">Diseño productos digitales para grandes empresas de industria, energía y
-          automotriz, desde el research hasta el traspaso a desarrollo.</p>
-        <div class="facts">
-          <a href="mailto:giulianogiovanola@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-            giulianogiovanola@gmail.com
-          </a>
-          <span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
-            <span data-i18n="hero.location">Buenos Aires · Disponible para trabajo remoto</span>
-          </span>
-          <a href="https://www.linkedin.com/in/giulianogiovanola" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12v5.88h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z" />
-            </svg>
-            LinkedIn
+        <p class="hero-avail"><span class="avail-dot" aria-hidden="true"></span><span data-i18n="hero.avail">Abierto a roles Semi Senior y Senior</span></p>
+        <h1><span data-i18n="hero.title1">De plantas siderúrgicas</span> <span class="accent" data-i18n="hero.title2">a&nbsp;chatbots para conductores.</span></h1>
+        <p class="lead" data-i18n="hero.lead">Convierto procesos complejos en productos digitales claros, desde el research hasta que llegan a producción.</p>
+        <ul class="hero-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg><span data-i18n="hero.location">Buenos Aires · Remoto</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z" /></svg><span data-i18n="hero.regions">Latam, Europa y EE.&nbsp;UU.</span></li>
+        </ul>
+        <div class="hero-actions">
+          <a class="hero-btn" href="#trabajo"><span data-i18n="hero.cta.work">Ver proyectos</span> <span aria-hidden="true">↓</span></a>
+          <a class="hero-btn ghost" href="#contacto" data-i18n="talk">Hablemos</a>
+        </div>
+        <div class="hero-stack">
+          <div class="hero-shot hero-back l" aria-hidden="true"><img src="assets/images/hero-excellent-facets.jpg" width="1920" height="1080" alt=""></div>
+          <div class="hero-shot hero-back r" aria-hidden="true"><img src="assets/images/hero-flavvrr.jpg" width="1920" height="1080" alt=""></div>
+          <a class="hero-shot" href="cases/verde-energy-group.html" aria-label="Ver el caso Verde Energy Group" data-i18n-aria="hero.shot">
+            <img src="assets/images/hero-verde-group.jpg" width="1920" height="1080" alt="">
           </a>
         </div>
       </div>
     </div>
   </div>
-  <hr class="rule">
 
   <div class="wrap">
     <main>
@@ -352,7 +339,7 @@
   <span class="visually-hidden talk-status" role="status"></span>
 </div>
 <a class="to-top" href="#" aria-label="Volver arriba" data-i18n-aria="contact.top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
-  <script src="js/main.js?v=31"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 
 </html>

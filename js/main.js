@@ -10,8 +10,14 @@ const EN = {
   'lang.group': 'Language',
   'theme.dark': 'Dark mode',
 
-  'hero.lead': 'I design digital products for large companies in industry, energy and automotive, from research to developer handoff.',
-  'hero.location': 'Buenos Aires · Open to remote work',
+  'hero.title1': 'From steel plants',
+  'hero.title2': 'to chatbots for drivers.',
+  'hero.lead': 'I turn complex processes into clear digital products, from research until they reach production.',
+  'hero.avail': 'Open to Mid-level and Senior roles',
+  'hero.location': 'Buenos Aires · Remote',
+  'hero.regions': 'Latam, Europe and the US',
+  'hero.cta.work': 'See projects',
+  'hero.shot': 'See the Verde Energy Group case',
 
   'profile.kicker': '01 / Profile',
   'profile.title': 'I design products that make it to production.',
@@ -258,6 +264,95 @@ if (toTop) {
   });
 }
 onScroll();
+
+// Hero: los dos trabajos de atrás se abren hacia los costados a medida que se
+// scrollea. --open va de 0 (arriba de todo) a 1 (tras bajar un 35% de la pantalla).
+const heroStack = document.querySelector('.hero-stack');
+if (heroStack) {
+  let heroTick = false;
+  const updateHeroStack = () => {
+    heroTick = false;
+    const open = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, window.scrollY / (innerHeight * 0.35)));
+    heroStack.style.setProperty('--open', open.toFixed(3));
+  };
+  window.addEventListener('scroll', () => {
+    if (!heroTick) { heroTick = true; requestAnimationFrame(updateHeroStack); }
+  }, { passive: true });
+  // Cuánto se corre cada imagen hacia el costado: lo más posible (hasta un 34% de su
+  // ancho) sin que el borde de afuera se salga de la pantalla.
+  const updateHeroShift = () => {
+    const w = heroStack.offsetWidth;
+    const room = (document.documentElement.clientWidth - w * 0.8) / 2 - 40;
+    heroStack.style.setProperty('--shift', Math.max(0, Math.min(w * 0.34, room)) + 'px');
+  };
+  // Copia de las tres imágenes para el carrusel del celular, que se repite sin fin.
+  // El CSS solo la muestra en pantallas chicas.
+  [...heroStack.children].forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.classList.add('hero-clone');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('tabindex', '-1');
+    clone.removeAttribute('data-i18n-aria');
+    heroStack.appendChild(clone);
+  });
+  window.addEventListener('resize', () => { updateHeroShift(); updateHeroStack(); });
+  updateHeroShift();
+  updateHeroStack();
+}
+
+// Links a secciones de la misma página: se desplaza hasta la sección sin sumar
+// "#inicio", "#trabajo", etc. a la dirección.
+document.querySelectorAll('a[href^="#"]:not(.to-top)').forEach(link => {
+  link.addEventListener('click', e => {
+    const id = link.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    const behavior = reduceMotion.matches ? 'auto' : 'smooth';
+    if (id === 'inicio') window.scrollTo({ top: 0, behavior });
+    else target.scrollIntoView({ behavior });
+    // El link "Saltar al contenido" también lleva el foco a la sección
+    if (link.classList.contains('skip')) {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+  });
+});
+
+// Links de un caso a una sección de la home (Perfil, Trabajo, Todos los proyectos):
+// se abre la home sin "#" en la dirección y la sección se guarda por un momento
+// para que la home baje hasta ahí al cargar.
+const GO_KEY = 'goTo';
+document.querySelectorAll('a[href*="index.html#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const url = new URL(link.href);
+    try { sessionStorage.setItem(GO_KEY, url.hash.slice(1)); } catch (_) { return; }
+    e.preventDefault();
+    url.hash = '';
+    location.href = url.href;
+  });
+});
+
+let goTo = null;
+try {
+  goTo = sessionStorage.getItem(GO_KEY);
+  sessionStorage.removeItem(GO_KEY);
+} catch (_) {}
+const goEl = goTo && document.getElementById(goTo);
+if (goEl) {
+  goEl.scrollIntoView({ behavior: 'instant' });
+  // Se repite al terminar de cargar por si las imágenes movieron la página
+  window.addEventListener('load', () => goEl.scrollIntoView({ behavior: 'instant' }), { once: true });
+}
+
+// Si se llega con "#seccion" desde afuera del sitio, el navegador baja hasta
+// la sección y después se limpia la dirección.
+if (location.hash) {
+  window.addEventListener('load', () => {
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+}
 
 // "Experiencia en números": cada cifra cuenta desde 0 hasta su valor la primera vez que
 // la sección entra en pantalla. El valor final está escrito en el HTML, así que sin

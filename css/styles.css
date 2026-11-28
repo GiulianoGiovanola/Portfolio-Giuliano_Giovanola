@@ -64,6 +64,11 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+/* Secciones que reciben el foco desde "Saltar al contenido": sin recuadro */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .wrap {
   width: 100%;
   max-width: 1200px;
@@ -401,21 +406,26 @@ button:focus-visible {
 
 .hero {
   position: relative;
-  padding-block: 72px 88px;
+  padding-block: 88px 104px;
+  text-align: center;
 }
 
+/* Cuadrícula de fondo: llega de borde a borde de la pantalla (el .hero-band
+   tiene overflow: hidden, así que no genera scroll horizontal). Se desvanece hacia
+   abajo y, de a poco, hacia los dos costados: se combinan las dos máscaras. */
 .hero::before {
   content: "";
   position: absolute;
   top: 0;
-  right: 0;
-  width: 62%;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   height: 520px;
   pointer-events: none;
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 70px 70px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent), linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent), linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -444,77 +454,191 @@ button:focus-visible {
   flex: none;
 }
 
+/* Disponibilidad: píldora arriba del título */
+.hero-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 8px 16px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--fg);
+}
+
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(46px, 7vw, 88px);
-  line-height: 1;
+  font-size: clamp(38px, 5.6vw, 72px);
+  line-height: 1.05;
   letter-spacing: -0.025em;
-  margin: 0 0 28px;
+  margin: 0 auto 24px;
 }
 
+/* Cada mitad del título en su línea; si no entra, se parte de forma pareja */
 .hero h1 span {
   display: block;
+  text-wrap: balance;
 }
 
-.hero .role {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(20px, 2.2vw, 26px);
-  color: var(--muted);
-  margin: 0 0 32px;
+.hero h1 .accent {
+  color: var(--accent);
 }
 
 .hero .lead {
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.75;
   color: var(--muted);
-  max-width: 680px;
-  margin: 0 0 56px;
+  /* Ancho suficiente para que la descripción entre en una sola línea en computadora */
+  max-width: 940px;
+  margin: 0 auto 28px;
 }
 
-.facts {
+/* Datos clave en una fila, separados por líneas */
+.hero-facts {
   display: flex;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 0;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
 }
 
-.facts>* {
-  display: flex;
+.hero-facts li {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 20px 30px;
-  text-decoration: none;
-  min-width: 0;
+  gap: 8px;
+  padding: 0 18px;
 }
 
-.facts>*+* {
+.hero-facts li+li {
   border-left: 1px solid var(--line);
 }
 
-.facts> :first-child {
-  padding-left: 0;
-}
-
-.facts svg {
-  width: 18px;
-  height: 18px;
+.hero-facts svg {
+  width: 17px;
+  height: 17px;
   color: var(--accent);
   flex: none;
 }
 
-.facts a:hover {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.hero-btn.ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--fg);
+}
+
+.hero-btn.ghost:hover {
+  border-color: var(--accent);
   color: var(--accent);
 }
 
-.rule {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 0;
+.hero-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
+/* Tres trabajos apilados. Al scrollear, los dos de atrás se abren hacia los
+   costados. main.js actualiza --open de 0 (cerrados) a 1 (abiertos). */
+.hero-band {
+  overflow: hidden;
+}
+
+.hero-stack {
+  --open: 0;
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding-top: 44px;
+}
+
+.hero-shot {
+  position: relative;
+  z-index: 2;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+.hero-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Las dos de atrás: cerradas asoman como capas; abiertas se ven a los costados */
+.hero-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.hero-back img {
+  opacity: calc(0.25 + var(--open) * 0.75);
+}
+
+/* Copias para el carrusel del celular: en pantallas grandes no se muestran */
+.hero-clone {
+  display: none;
+}
+
+/* --shift lo calcula main.js para que las imágenes abiertas no se salgan de la pantalla */
+.hero-back.l {
+  transform:
+    translate(calc(var(--open) * var(--shift, 34%) * -1), calc(var(--open) * 56px))
+    rotate(calc(var(--open) * -4deg))
+    scale(calc(0.84 - var(--open) * 0.04));
+}
+
+.hero-back.r {
+  transform:
+    translate(calc(var(--open) * var(--shift, 34%)), calc(22px + var(--open) * 34px))
+    rotate(calc(var(--open) * 4deg))
+    scale(calc(0.92 - var(--open) * 0.12));
+}
 /* Secciones */
 section {
   padding-block: 56px;
@@ -2634,25 +2758,127 @@ html:has(.case-toc) {
   }
 
   .hero::before {
-    width: 100%;
     height: 360px;
   }
 
+  /* En el celular el título corre como una sola frase (sin cortar cada mitad en
+     su propia línea) y con un tamaño más chico, para que ocupe menos líneas */
+  /* El tamaño se ajusta al ancho de la pantalla para que "De plantas siderúrgicas"
+     (10,8 veces el tamaño de letra) entre justo en la primera línea y el título quede
+     en tres: "De plantas siderúrgicas / a chatbots para / conductores." */
+  .hero h1 {
+    font-size: min(40px, calc((100vw - 36px) / 10.9));
+    line-height: 1.1;
+    margin-bottom: 20px;
+    /* Sin balancear: las líneas se acortan de arriba hacia abajo
+       ("De plantas siderúrgicas / a chatbots para / conductores.") */
+    text-wrap: wrap;
+  }
+
+  .hero h1 span {
+    text-wrap: wrap;
+  }
+
+  /* En inglés la frase entra en dos líneas parejas */
+  html[lang="en"] .hero h1 {
+    text-wrap: balance;
+  }
+
+  .hero h1 span {
+    display: inline;
+  }
+
+  /* La descripción, los datos y los botones también se achican con la pantalla,
+     en la misma proporción que el título (los valores del medio equivalen a
+     16px, 13px y 15px en un celular de 390px) */
   .hero .lead {
-    margin-bottom: 36px;
+    font-size: clamp(14px, 4.1vw, 17px);
+    margin-bottom: 24px;
   }
 
-  .facts {
-    flex-direction: column;
+  /* Los datos clave, en una fila centrada que pasa a dos líneas si no entra */
+  .hero-facts {
+    gap: 8px 18px;
+    margin-bottom: 28px;
+    font-size: clamp(11.5px, 3.35vw, 14px);
   }
 
-  .facts>* {
-    padding: 16px 0;
+  .hero-facts svg {
+    width: 1.3em;
+    height: 1.3em;
   }
 
-  .facts>*+* {
+  .hero-avail {
+    margin-bottom: 20px;
+    font-size: clamp(12px, 3.35vw, 14px);
+  }
+
+  .hero-btn {
+    font-size: clamp(13.5px, 3.85vw, 16px);
+    padding: 0.87em 1.6em;
+  }
+
+  .hero-facts li {
+    padding: 0;
+  }
+
+  .hero-facts li+li {
     border-left: 0;
-    border-top: 1px solid var(--line);
+  }
+
+  .hero-actions {
+    margin-bottom: 28px;
+  }
+
+  /* En el celular, los tres trabajos pasan a un carrusel que se mueve solo y se
+     repite sin fin. main.js suma una copia de las tres imágenes (.hero-clone):
+     la fila avanza hasta la mitad y vuelve a empezar sin que se note el salto. */
+  .hero-stack {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    margin-inline: -16px;
+    padding: 0 0 24px;
+    animation: hero-marquee 20s linear infinite;
+  }
+
+  .hero-stack:active {
+    animation-play-state: paused;
+  }
+
+  .hero-shot {
+    flex: none;
+    width: 80vw;
+    margin-right: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .hero-clone {
+    display: block;
+  }
+
+  /* Orden: la principal primero, después las otras dos; la copia repite lo mismo */
+  .hero-stack>a.hero-shot { order: 1; }
+  .hero-stack>.hero-back.l { order: 2; }
+  .hero-stack>.hero-back.r { order: 3; }
+  .hero-stack>a.hero-shot.hero-clone { order: 4; }
+  .hero-stack>.hero-back.l.hero-clone { order: 5; }
+  .hero-stack>.hero-back.r.hero-clone { order: 6; }
+
+  .hero-back,
+  .hero-back.l,
+  .hero-back.r {
+    position: relative;
+    transform: none;
+  }
+
+  .hero-back img {
+    opacity: 1;
+  }
+
+  @keyframes hero-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
   section {
@@ -2709,5 +2935,26 @@ html:has(.case-toc) {
     grid-template-columns: minmax(0, 1fr);
     gap: 56px;
     padding-block: 56px 64px;
+  }
+}
+
+/* Carrusel del celular con movimiento reducido: no se mueve solo, se desliza con el dedo */
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .hero-stack {
+    width: auto;
+    padding-inline: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+    animation: none;
+  }
+
+  .hero-shot {
+    scroll-snap-align: center;
+  }
+
+  .hero-clone {
+    display: none;
   }
 }
