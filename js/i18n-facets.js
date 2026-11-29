@@ -1,5 +1,3 @@
-// Traducciones al inglés del caso Excellent Facets (cases/excellent-facets.html).
-// main.js las suma a las traducciones generales del sitio.
 window.I18N_EXTRA = {
   'meta.title': 'Excellent Facets · Case study · Giuliano Giovanola',
   'meta.description': 'Excellent Facets: UX/UI case study of the website redesign for a diamond supplier serving luxury maisons, in English and French. By Giuliano Giovanola.',

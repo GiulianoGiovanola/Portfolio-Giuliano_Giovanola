@@ -1,5 +1,3 @@
-// Traducciones al inglés del caso YPF Ruta (cases/ypf-ruta.html).
-// main.js las suma a las traducciones generales del sitio.
 window.I18N_EXTRA = {
   'meta.title': 'YPF Ruta · Case study · Giuliano Giovanola',
   'meta.description': 'YPF Ruta: conversational design case study of a WhatsApp chatbot for drivers. By Giuliano Giovanola.',

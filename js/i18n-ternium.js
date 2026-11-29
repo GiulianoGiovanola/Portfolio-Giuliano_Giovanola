@@ -1,5 +1,3 @@
-// Traducciones al inglés del caso Ternium (cases/ternium.html).
-// main.js las suma a las traducciones generales del sitio.
 window.I18N_EXTRA = {
   'meta.title': 'Ternium · Case study · Giuliano Giovanola',
   'meta.description': 'Ternium: UX/UI case study of fleet management, logistics and plant dashboard platforms. By Giuliano Giovanola.',
@@ -18,7 +16,6 @@ window.I18N_EXTRA = {
   't.f.product': 'Web platforms, responsive versions and mobile apps',
 
   't.cover.alt': 'Diagram: operators, supervisors, administrative staff and logistics connected to platforms sharing one design system, on web and mobile, with 3D visualization',
-
 
   't.s1.k': '01 / Introduction',
   't.s1.t': 'Plant operations, on digital platforms',

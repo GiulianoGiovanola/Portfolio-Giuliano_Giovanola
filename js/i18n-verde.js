@@ -1,5 +1,3 @@
-// Traducciones al inglés del caso Verde Energy Group (cases/verde-energy-group.html).
-// main.js las suma a las traducciones generales del sitio.
 window.I18N_EXTRA = {
   'meta.title': 'Verde Energy Group · Case study · Giuliano Giovanola',
   'meta.description': 'Verde Energy Group: UX/UI case study of the redesign of a solar energy corporate website. By Giuliano Giovanola.',

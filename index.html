@@ -14,10 +14,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=54">
+  <script>(function () { var r = document.documentElement; if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; r.classList.add('js-motion'); try { if (sessionStorage.getItem('intro-seen') === '1') return; sessionStorage.setItem('intro-seen', '1'); } catch (e) { return; } r.classList.add('intro-play', 'intro-run'); setTimeout(function () { r.classList.remove('intro-play'); }, 2100); })();</script>
+  <link rel="stylesheet" href="css/styles.css?v=81">
 </head>
 
 <body>
+  <div class="intro" aria-hidden="true"><img class="intro-logo id-logo-light" src="assets/images/gg-navbar-light.svg" width="72" height="72" alt=""><img class="intro-logo id-logo-dark" src="assets/images/gg-navbar-dark.svg" width="72" height="72" alt=""></div>
   <a class="skip" href="#trabajo" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header" id="top">
@@ -28,7 +30,7 @@
           <a href="#sobre-mi" data-i18n="footer.profile">Perfil</a>
           <a href="#trabajo" data-i18n="footer.work">Trabajo</a>
           <a href="https://www.linkedin.com/in/giulianogiovanola" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="nav-cv" href="assets/documents/cv-giuliano-giovanola.pdf" download data-i18n="nav.cv">CV</a>
+          <a class="nav-cv" href="assets/documents/Giuliano-Giovanola-CV.pdf" download="Giuliano-Giovanola-CV.pdf" data-href-en="assets/documents/Giuliano-Giovanola-Resume.pdf" data-download-en="Giuliano-Giovanola-Resume.pdf" data-i18n="nav.cv">CV</a>
         </nav>
         <div class="controls">
           <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="lang.group">
@@ -69,6 +71,7 @@
           <a class="hero-btn" href="#trabajo"><span data-i18n="hero.cta.work">Ver proyectos</span> <span aria-hidden="true">↓</span></a>
           <a class="hero-btn ghost" href="#contacto" data-i18n="talk">Hablemos</a>
         </div>
+        <div class="hero-visual">
         <div class="hero-stack">
           <div class="hero-shot hero-back l" aria-hidden="true"><img src="assets/images/hero-excellent-facets.jpg" width="1920" height="1080" alt=""></div>
           <div class="hero-shot hero-back r" aria-hidden="true"><img src="assets/images/hero-flavvrr.jpg" width="1920" height="1080" alt=""></div>
@@ -76,15 +79,16 @@
             <img src="assets/images/hero-verde-group.jpg" width="1920" height="1080" alt="">
           </a>
         </div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="wrap">
     <main>
-      <div class="glance glance-top">
+      <div class="glance glance-top" data-reveal>
         <p class="kicker" data-i18n="glance.kicker">Experiencia en números</p>
-        <ul class="stats">
+        <ul class="stats" data-reveal-stagger>
           <li><p class="stat-num">4+</p><p class="stat-label" data-i18n="glance.years">años diseñando productos digitales</p></li>
           <li><p class="stat-num">6</p><p class="stat-label" data-i18n="glance.industries">rubros, entre ellos energía, industria y automotriz</p></li>
           <li><p class="stat-num">25+</p><p class="stat-label" data-i18n="glance.projects">proyectos entregados</p></li>
@@ -93,46 +97,24 @@
       </div>
 
       <section id="sobre-mi" class="profile">
-        <div class="copy">
+        <div class="copy" data-reveal>
           <p class="kicker" data-i18n="profile.kicker">01 / Perfil</p>
-          <h2 data-i18n="profile.title">Diseño productos que llegan a producción.</h2>
-          <p data-i18n="profile.p1">Hace más de 4 años que diseño productos institucionales, plataformas B2B y proyectos regionales e internacionales para clientes de energía, siderurgia, automotriz, lujo, tecnología y marketing.</p>
-          <p data-i18n="profile.p2">Me especializo en simplificar flujos complejos y convertirlos en interfaces claras.
-            Cada decisión de diseño la apoyo en research y en los objetivos del negocio.</p>
-          <p data-i18n="profile.p3">Me gusta trabajar con equipos multidisciplinarios y estar cerca de desarrollo para
-            que lo que diseño llegue bien a producción.</p>
+          <h2 data-i18n="profile.title">Hola, soy Giuliano.</h2>
+          <p data-i18n="profile.p1" data-i18n-html>Soy UX/UI y Product Designer. Convierto <strong>procesos complejos en productos claros</strong>, pensados para llegar bien a producción.</p>
+          <p data-i18n="profile.p2" data-i18n-html>Me formé en Tecnología Multimedial, entre el diseño y el código, y eso todavía define cómo trabajo: diseño pensando en cómo se va a construir. En los últimos <strong>4 años diseñé plataformas B2B, productos conversacionales y sitios corporativos</strong> para empresas de energía, siderurgia, automotriz y lujo.</p>
+          <p data-i18n="profile.p3" data-i18n-html>Trabajo codo a codo con producto, desarrollo y QA. Facilité talleres de discovery con stakeholders e investigué en el lugar de trabajo de los usuarios para entender cómo trabajan de verdad.</p>
+          <p data-i18n="profile.p4" data-i18n-html>Lo que más disfruto es ver lo que diseñé funcionando en producción: acompañar el traspaso, revisar lo implementado y <strong>escuchar cómo lo usan las personas</strong> para las que fue pensado.</p>
+          <p data-i18n="profile.p5" data-i18n-html>Hoy trabajo de forma remota y busco sumarme a un equipo de producto donde el diseño participe desde el discovery.</p>
         </div>
-        <div class="expertise">
-          <p class="kicker" data-i18n="exp.kicker">Áreas de especialidad</p>
-          <div class="expertise-group">
-            <h3 data-i18n="exp.g1">Estrategia y discovery</h3>
-            <ul>
-              <li>Product Discovery</li>
-              <li>Product Strategy</li>
-            </ul>
-          </div>
-          <div class="expertise-group">
-            <h3 data-i18n="exp.g2">Research y contenido</h3>
-            <ul>
-              <li>UX Research</li>
-              <li>UX Writing</li>
-            </ul>
-          </div>
-          <div class="expertise-group">
-            <h3 data-i18n="exp.g3">Diseño y sistemas</h3>
-            <ul>
-              <li data-i18n="exp.b2b">Plataformas B2B</li>
-              <li>Design Systems</li>
-              <li data-i18n="exp.a11y">Accesibilidad (WCAG)</li>
-            </ul>
-          </div>
-        </div>
+        <figure class="profile-photo" data-reveal>
+          <img src="assets/images/foto-perfil-800x1000.jpg" width="800" height="1000" loading="lazy" alt="Retrato de Giuliano Giovanola" data-i18n-alt="profile.photo">
+        </figure>
       </section>
 
       <div class="glance">
         <div class="how">
-          <p class="kicker" data-i18n="how.kicker">Cómo trabajo</p>
-          <ol class="how-list">
+          <p class="kicker" data-i18n="how.kicker" data-reveal>Cómo trabajo</p>
+          <ol class="how-list" data-reveal-stagger>
             <li>
               <span class="how-num">01</span>
               <h3 data-i18n="how.1.t">Entender antes de diseñar</h3>
@@ -154,7 +136,7 @@
               <p data-i18n="how.4.p">Preparo specs, reviso lo implementado y trabajo cerca de desarrollo para que el diseño llegue bien.</p>
             </li>
           </ol>
-          <ul class="info-chips">
+          <ul class="info-chips" data-reveal>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Buenos Aires (UTC−3)</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z" /></svg><span data-i18n="info.remote">Trabajo remoto</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9" /><path d="M8.5 3v2" /><path d="M11 5c-1 4-3.5 7-7 9" /><path d="M6 9c1.5 2.5 3.5 4 6 5" /><path d="m13 21 4-9 4 9" /><path d="M14.5 18h5" /></svg><span data-i18n="info.langs">Español (nativo), inglés (intermedio)</span></li>
@@ -162,8 +144,8 @@
         </div>
 
         <div class="clients">
-          <p class="kicker" data-i18n="clients.kicker">Empresas para las que diseñé</p>
-          <ul class="client-logos">
+          <p class="kicker" data-i18n="clients.kicker" data-reveal>Empresas para las que diseñé</p>
+          <ul class="client-logos" data-reveal>
             <li><img class="logo-box" src="assets/images/logo-ternium.svg" alt="Ternium" loading="lazy"></li>
             <li><img class="logo-box" src="assets/images/logo-ypf.svg" alt="YPF" loading="lazy"></li>
             <li><img class="logo-tall" src="assets/images/logo-toyota.svg" alt="Toyota" loading="lazy"></li>
@@ -178,118 +160,63 @@
       </div>
 
       <section id="trabajo" class="cases">
-        <header class="cases-head">
-          <p class="kicker" data-i18n="work.kicker">02 / Trabajo</p>
-          <h2 data-i18n="work.title">Algunos de los proyectos en los que trabajé.</h2>        </header>
+        <div id="casos" class="works">
+          <div class="works-side">
+            <header class="cases-head" data-reveal>
+              <p class="kicker" data-i18n="work.kicker">02 / Trabajo</p>
+              <h2 data-i18n="work.title">Proyectos seleccionados</h2>
+              <p class="cases-intro" data-i18n="work.intro">Plataformas, productos conversacionales y sitios para empresas de industria, energía y lujo.</p>
+            </header>
+            <ol class="works-list" data-reveal-stagger>
+            <li class="work is-active">
+              <a href="cases/ternium.html">
+                <span class="work-body">
+                  <span class="work-logo"><img class="logo-box" src="assets/images/logo-ternium.svg" alt="" loading="lazy"></span>
+                  <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                  <span class="work-meta"><span data-i18n="studies.type.platform">Plataformas B2B</span></span>
+                  <h3 data-i18n="studies.ternium.title">De planillas a plataformas por rol.</h3>
+                </span>
+                <span class="work-img"><img src="assets/images/ternium-cover-1840x1000_light.png" data-src-en="assets/images/ternium-cover-en-1840x1000_light.png" data-src-dark="assets/images/ternium-cover-1840x1000.png" data-src-en-dark="assets/images/ternium-cover-en-1840x1000.png" width="1840" height="1000" loading="lazy" alt=""></span>
+              </a>
+            </li>            <li class="work">
+              <a href="cases/ypf-ruta.html">
+                <span class="work-body">
+                  <span class="work-logo"><img class="logo-box" src="assets/images/logo-ypf.svg" alt="" loading="lazy"></span>
+                  <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                  <span class="work-meta"><span data-i18n="studies.type.conv">Diseño conversacional</span></span>
+                  <h3 data-i18n="studies.ypf.title">Del llamado a un chat guiado.</h3>
+                </span>
+                <span class="work-img"><img src="assets/images/ypf-cover-light-1840x1000.png" data-src-dark="assets/images/ypf-cover-dark-1840x1000.png" width="1840" height="1000" loading="lazy" alt=""></span>
+              </a>
+            </li>            <li class="work">
+              <a href="cases/verde-energy-group.html">
+                <span class="work-body">
+                  <span class="work-logo"><img class="logo-tall" src="assets/images/logo-verde.svg" alt="" loading="lazy"></span>
+                  <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                  <span class="work-meta"><span data-i18n="studies.type.corp">Sitio web corporativo</span></span>
+                  <h3 data-i18n="studies.verde.title">Energía solar, contada con claridad.</h3>
+                </span>
+                <span class="work-img"><img src="assets/images/verde-cover-light-1840x1000.png" data-src-dark="assets/images/verde-cover-dark-1840x1000.png" width="1840" height="1000" loading="lazy" alt=""></span>
+              </a>
+            </li>            <li class="work">
+              <a href="cases/excellent-facets.html">
+                <span class="work-body">
+                  <span class="work-logo"><img class="logo-thin" src="assets/images/logo-excellent-facets.svg" alt="" loading="lazy"></span>
+                  <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                  <span class="work-meta"><span data-i18n="studies.type.corp">Sitio web corporativo</span></span>
+                  <h3 data-i18n="studies.facets.title">Más que diamantes: confianza.</h3>
+                </span>
+                <span class="work-img"><img src="assets/images/ef-cover-light-1840x1000.png" data-src-dark="assets/images/ef-cover-dark-1840x1000.png" width="1840" height="1000" loading="lazy" alt=""></span>
+              </a>
+            </li>            </ol>
+          </div>
 
-        <div id="casos" class="studies">
-          <article class="study">
-            <div class="study-copy">
-              <p class="study-tag"><span>01</span> · <span>Ternium</span> · <span data-i18n="studies.type.platform">Plataformas B2B</span></p>
-              <h3 data-i18n="studies.ternium.title">De planillas a plataformas por rol.</h3>
-              <p class="study-desc" data-i18n="studies.ternium.desc">Plataformas de gestión de flota, logística y
-                dashboards de planta para operarios, supervisores, administrativos y equipos de logística, con versiones
-                responsive y apps mobile.</p>
-              <dl class="study-meta">
-                <dt data-i18n="studies.role">Rol</dt>
-                <dd data-i18n="studies.ternium.role">UX/UI Designer, con foco en producto</dd>
-                <dt data-i18n="studies.focus">Foco</dt>
-                <dd data-i18n="studies.ternium.focus">Reemplazar planillas y comunicaciones informales por flujos
-                  digitales pensados para las condiciones reales de uso en planta.</dd>
-                <dt data-i18n="studies.work">Trabajo</dt>
-                <dd data-i18n="studies.ternium.work">Product Discovery, investigación en planta, personas, journeys,
-                  prototipos, pruebas de usabilidad, design system y traspaso a desarrollo.</dd>
-              </dl>
-              <p class="study-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span data-i18n="studies.ternium.note">Bajo acuerdo de confidencialidad: el caso cuenta el proceso sin mostrar pantallas del producto.</span></p>
-              <a class="study-link" href="cases/ternium.html"><span data-i18n="studies.cta">Ver caso</span> <span
-                  aria-hidden="true">→</span></a>
-            </div>
-            <figure class="study-media">
-              <img src="assets/images/ternium-cover-1840x1000_light.png" data-src-en="assets/images/ternium-cover-en-1840x1000_light.png" data-src-dark="assets/images/ternium-cover-1840x1000.png" data-src-en-dark="assets/images/ternium-cover-en-1840x1000.png" width="1840" height="1000" loading="lazy"
-                alt="Diagrama: operarios, supervisores, administrativos y logística conectados a plataformas con un mismo design system, en web y mobile y con visualización 3D"
-                data-i18n-alt="studies.ternium.alt">
-            </figure>
-          </article>
-
-          <article class="study">
-            <div class="study-copy">
-              <p class="study-tag"><span>02</span> · <span>YPF Ruta</span> · <span data-i18n="studies.type.conv">Diseño conversacional</span></p>
-              <h3 data-i18n="studies.ypf.title">Del llamado a un chat guiado.</h3>
-              <p class="study-desc" data-i18n="studies.ypf.desc">Asistente de WhatsApp para que los conductores registren
-                sus viajes y validen vehículo, documentación y riesgo antes de salir a la ruta.</p>
-              <dl class="study-meta">
-                <dt data-i18n="studies.role">Rol</dt>
-                <dd data-i18n="studies.ypf.role">UX Designer, diseño conversacional</dd>
-                <dt data-i18n="studies.focus">Foco</dt>
-                <dd data-i18n="studies.ypf.focus">Reemplazar el registro de viajes por llamadas con una conversación
-                  guiada, que confirma cada dato y ofrece caminos claros para corregir errores.</dd>
-                <dt data-i18n="studies.work">Trabajo</dt>
-                <dd data-i18n="studies.ypf.work">Discovery, flujo general, flujos conversacionales, UX writing, manejo de
-                  errores, pruebas con conductores y ajustes.</dd>
-              </dl>
-              <a class="study-link" href="cases/ypf-ruta.html"><span data-i18n="studies.cta">Ver caso</span> <span
-                  aria-hidden="true">→</span></a>
-            </div>
-            <figure class="study-media">
-              <img src="assets/images/ypf-cover-light-1840x1000.png"
-                data-src-dark="assets/images/ypf-cover-dark-1840x1000.png" width="1840" height="1000" loading="lazy"
-                alt="Tres pantallas de la conversación de YPF Ruta en WhatsApp: identificación del conductor, carga del origen del viaje y resumen de la evaluación de riesgo"
-                data-i18n-alt="studies.ypf.alt">
-            </figure>
-          </article>
-
-          <article class="study">
-            <div class="study-copy">
-              <p class="study-tag"><span>03</span> · <span>Verde Energy Group</span> · <span data-i18n="studies.type.corp">Sitio web corporativo</span></p>
-              <h3 data-i18n="studies.verde.title">Energía solar, contada con claridad.</h3>
-              <p class="study-desc" data-i18n="studies.verde.desc">Rediseño completo del sitio de una empresa irlandesa
-                de energía solar y eficiencia energética para empresas comerciales e industriales.</p>
-              <dl class="study-meta">
-                <dt data-i18n="studies.role">Rol</dt>
-                <dd>UX/UI Designer</dd>
-                <dt data-i18n="studies.focus">Foco</dt>
-                <dd data-i18n="studies.verde.focus">Modernizar un sitio obsoleto y ordenar la información para que cada
-                  visitante encuentre rápido lo que necesita.</dd>
-                <dt data-i18n="studies.work">Trabajo</dt>
-                <dd data-i18n="studies.verde.work">Benchmark, arquitectura del sitio, wireframes, sistema visual,
-                  componentes, formulario multipaso, prototipo, animaciones y revisiones con el cliente.</dd>
-              </dl>
-              <a class="study-link" href="cases/verde-energy-group.html"><span data-i18n="studies.cta">Ver caso</span> <span
-                  aria-hidden="true">→</span></a>
-            </div>
-            <figure class="study-media">
-              <img src="assets/images/verde-cover-light-1840x1000.png"
-                data-src-dark="assets/images/verde-cover-dark-1840x1000.png" width="1840" height="1000" loading="lazy"
-                alt="Página de inicio del sitio de Verde Energy Group en un monitor" data-i18n-alt="studies.verde.alt">
-            </figure>
-          </article>
-
-          <article class="study">
-            <div class="study-copy">
-              <p class="study-tag"><span>04</span> · <span>Excellent Facets</span> · <span data-i18n="studies.type.corp">Sitio web corporativo</span></p>
-              <h3 data-i18n="studies.facets.title">Más que diamantes: confianza.</h3>
-              <p class="study-desc" data-i18n="studies.facets.desc">Rediseño del sitio de un proveedor de diamantes para
-                maisons de joyería y relojería de lujo, en inglés y francés.</p>
-              <dl class="study-meta">
-                <dt data-i18n="studies.role">Rol</dt>
-                <dd>UX/UI Designer</dd>
-                <dt data-i18n="studies.focus">Foco</dt>
-                <dd data-i18n="studies.facets.focus">Transmitir lujo, confianza y modernidad sin perder la historia de la
-                  marca, y darle al compromiso ético el mismo peso que a los diamantes.</dd>
-                <dt data-i18n="studies.work">Trabajo</dt>
-                <dd data-i18n="studies.facets.work">Benchmark, arquitectura del sitio, wireframes, sistema visual,
-                  versión en inglés y francés, desktop y mobile, prototipo, animaciones y revisiones con el cliente.</dd>
-              </dl>
-              <a class="study-link" href="cases/excellent-facets.html"><span data-i18n="studies.cta">Ver caso</span> <span
-                  aria-hidden="true">→</span></a>
-            </div>
-            <figure class="study-media">
-              <img src="assets/images/ef-cover-light-1840x1000.png"
-                data-src-dark="assets/images/ef-cover-dark-1840x1000.png" width="1840" height="1000" loading="lazy"
-                alt="Página de inicio del sitio de Excellent Facets en un monitor y un celular" data-i18n-alt="studies.facets.alt">
-            </figure>
-          </article>
+          <div class="works-frame" aria-hidden="true" data-reveal>
+            <figure class="works-slide is-active"><img src="assets/images/ternium-diagrama-light-home.png" data-src-dark="assets/images/ternium-diagrama-dark-home.png" data-src-en="assets/images/ternium-diagrama-vertical-en-light-home.png" data-src-en-dark="assets/images/ternium-diagrama-vertical-en-dark-home.png" width="1150" height="1260" loading="lazy" alt=""></figure>
+            <figure class="works-slide"><img src="assets/images/ypf-mockup-light-home.png" data-src-dark="assets/images/ypf-mockup-dark-home.png" width="1150" height="1260" loading="lazy" alt=""></figure>
+            <figure class="works-slide"><img src="assets/images/verde-mockup-light-home.jpg" data-src-dark="assets/images/verde-mockup-dark-home.jpg" width="1150" height="1260" loading="lazy" alt=""></figure>
+            <figure class="works-slide"><img src="assets/images/ef-mockup-light-home.png" data-src-dark="assets/images/ef-mockup-dark-home.png" width="1150" height="1260" loading="lazy" alt=""></figure>
+          </div>
         </div>
       </section>
 
@@ -304,11 +231,11 @@
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
       <div class="contact-main">
-        <div class="contact-copy">
+        <div class="contact-copy" data-reveal>
           <h2 id="contact-title" class="contact-big"><span data-i18n="contact.t1">Hagamos que lo complejo sea</span> <span class="wavy" data-i18n="contact.t2">simple.</span></h2>
           <p class="avail"><span class="avail-dot" aria-hidden="true"></span><span data-i18n="contact.avail">Abierto a roles Semi Senior y Senior · Remoto</span></p>
         </div>
-        <div class="contact-cta">
+        <div class="contact-cta" data-reveal>
           <button type="button" class="cta-btn" data-copy="giulianogiovanola@gmail.com" aria-label="Hablemos: copiar email" data-i18n-aria="contact.cta.aria"><span class="cta-label" data-i18n="contact.cta">Hablemos</span><span class="cta-arrow" aria-hidden="true">→</span><span class="cta-done" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="talk.copied">Email copiado</span></span></button>
           <span class="visually-hidden cta-status" role="status"></span>
           <a class="contact-mail" href="mailto:giulianogiovanola@gmail.com">giulianogiovanola@gmail.com</a>
@@ -320,7 +247,7 @@
         <a href="#sobre-mi" data-i18n="footer.profile">Perfil</a>
         <a href="#trabajo" data-i18n="footer.work">Trabajo</a>
         <a href="https://www.linkedin.com/in/giulianogiovanola" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="assets/documents/cv-giuliano-giovanola.pdf" download data-i18n="nav.cv">CV</a>
+        <a href="assets/documents/Giuliano-Giovanola-CV.pdf" download="Giuliano-Giovanola-CV.pdf" data-href-en="assets/documents/Giuliano-Giovanola-Resume.pdf" data-download-en="Giuliano-Giovanola-Resume.pdf" data-i18n="nav.cv">CV</a>
       </nav>
       <div class="foot-meta">
         <span>© 2026 Giuliano Giovanola</span>
@@ -339,7 +266,7 @@
   <span class="visually-hidden talk-status" role="status"></span>
 </div>
 <a class="to-top" href="#" aria-label="Volver arriba" data-i18n-aria="contact.top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
-  <script src="js/main.js?v=40"></script>
+  <script src="js/main.js?v=60"></script>
 </body>
 
 </html>
