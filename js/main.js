@@ -75,6 +75,7 @@ const EN = {
   'contact.copy.aria': 'Copy email',
   'talk': 'Let’s talk',
   'talk.copied': 'Email copied',
+  'hero.copy.aria': 'Let’s talk: copy email',
   'footer.location': 'Buenos Aires → Remote worldwide',
 };
 
@@ -430,7 +431,7 @@ function copyText(text) {
   });
 }
 
-[['.talk-copy', '.talk-status'], ['.cta-btn', '.cta-status']].forEach(([btnSel, statusSel]) => {
+[['.talk-copy', '.talk-status'], ['.cta-btn', '.cta-status'], ['.hero-copy', '.hero-copy-status']].forEach(([btnSel, statusSel]) => {
   const btn = document.querySelector(btnSel);
   if (!btn) return;
   const status = document.querySelector(statusSel);

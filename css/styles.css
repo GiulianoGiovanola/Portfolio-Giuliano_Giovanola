@@ -537,6 +537,10 @@ button:focus-visible {
   color: var(--fg);
 }
 
+:root[data-theme="dark"] .hero-btn.ghost:not(:hover):not(.copied) {
+  border-color: #fff;
+}
+
 .hero-btn.ghost:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -545,6 +549,38 @@ button:focus-visible {
 .hero-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+.hero-copy {
+  display: inline-grid;
+  justify-items: center;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hero-copy > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.25s ease;
+}
+
+.hero-copy-done {
+  opacity: 0;
+}
+
+.hero-copy.copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-copy.copied .hero-copy-idle {
+  opacity: 0;
+}
+
+.hero-copy.copied .hero-copy-done {
+  opacity: 1;
 }
 
 .hero-band {
